@@ -47,6 +47,7 @@ public final class PotLines {
         else if (pot.getSeedItem().is(net.minecraft.world.item.Items.SPAWNER)) {
             out.add(Component.translatable("tooltip.apothicpots.no_mob").withStyle(ChatFormatting.RED));
         }
+        if (TrueKill.has(pot)) out.add(Component.translatable("tooltip.apothicpots.true_kill").withStyle(ChatFormatting.DARK_PURPLE));
         if (xp > 0) out.add(Component.translatable("tooltip.apothicpots.xp", xp, XpMath.levels(xp)).withStyle(ChatFormatting.GREEN));
         return out;
     }

@@ -22,6 +22,7 @@ public abstract class PotBlockEntityMixin extends RandomizableContainerBlockEnti
         super.applyImplicitComponents(input);
         FilterData data = input.get(PotFilter.COMPONENT.get());
         if (data != null) this.setData(PotFilter.ATTACHMENT, data);
+        if (Boolean.TRUE.equals(input.get(com.lach.apothicpots.TrueKill.COMPONENT.get()))) this.setData(com.lach.apothicpots.TrueKill.ATTACHMENT, true);
     }
 
     @Override
@@ -29,5 +30,6 @@ public abstract class PotBlockEntityMixin extends RandomizableContainerBlockEnti
         super.collectImplicitComponents(components);
         FilterData data = PotFilter.get(this);
         if (data != null) components.set(PotFilter.COMPONENT.get(), data);
+        if (com.lach.apothicpots.TrueKill.has(this)) components.set(com.lach.apothicpots.TrueKill.COMPONENT.get(), true);
     }
 }

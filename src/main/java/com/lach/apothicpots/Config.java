@@ -24,6 +24,7 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue DROP_MULTIPLIER;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> MOB_MULTIPLIERS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> FILTER_DEFAULTS;
+    public static final ModConfigSpec.BooleanValue TRUE_KILL;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -51,6 +52,8 @@ public final class Config {
                 .defineListAllowEmpty("mobMultipliers", List.of(), () -> "minecraft:zombie=1.0", o -> o instanceof String s && s.contains("="));
         FILTER_DEFAULTS = b.comment("Items a newly crafted filter pot starts with (deny mode, up to 9), e.g. [\"minecraft:rotten_flesh\"].")
                 .defineListAllowEmpty("filterDefaults", List.of(), () -> "minecraft:rotten_flesh", o -> o instanceof String);
+        TRUE_KILL = b.comment("Reaper Core upgrade: kills in an upgraded pot fire the mob drops event like a real death, so drop-adding mods and enchants (Mystical Agriculture, Apothic Scavenger, capturing...) work. false = upgrade can't be applied and does nothing.")
+                .define("trueKillUpgrade", true);
         SPEC = b.build();
     }
 

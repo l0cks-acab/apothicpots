@@ -33,5 +33,11 @@
   "tooltip.apothicpots.filter_allow": "Keeps only:",
   "jei.apothicpots.filter_pot": "Filter pot: craft a hopper pot with an eye of ender above it and TNT below it. The pot screen gets a filter with 9 slots. Deny mode voids the listed drops; allow mode keeps only the listed drops. The filter stays on the pot when you break it.",
   "tooltip.apothicpots.filter_pot": "Filter Pot",
-  "tooltip.apothicpots.filter_empty": "Empty filter"
+  "tooltip.apothicpots.filter_empty": "Empty filter",
+  "item.apothicpots.reaper_core": "Reaper Core",
+  "tooltip.apothicpots.reaper_core": "Use on a spawner pot: its kills count as real deaths",
+  "tooltip.apothicpots.true_kill": "Reaper Core: real deaths",
+  "message.apothicpots.true_kill_applied": "Reaper Core fitted: kills in this pot are real deaths",
+  "message.apothicpots.true_kill_already": "This pot already has a Reaper Core",
+  "gui.apothicpots.true_kill_desc": "Kills here count as real deaths, so mods that add drops on death (Mystical Agriculture, Scavenger...) work."
 }

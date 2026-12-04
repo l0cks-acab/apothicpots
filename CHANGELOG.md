@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0
+- Reaper Core: craft a nether star and a wither skeleton skull together, then right-click a spawner pot with it. Kills in that pot count as real deaths, so mods and enchants that add drops on death work (Mystical Agriculture essence and Mystical Enlightenment, Apothic Scavenger, capturing-style eggs). The upgrade stays on the pot when it's broken.
+- Upgraded pots show a badge in the pot screen, a Jade/WTHIT line and a tooltip line on the pot item.
+- Config `trueKillUpgrade` turns the upgrade off. Item tag `apothicpots:true_kill_items` sets which items work as a core.
+
 ## 0.7.0
 - Filter pots. Craft a hopper pot with an eye of ender above and TNT below to get a filter pot of the same kind. Its screen has a Filter tab with 9 ghost slots and a Deny/Allow switch: deny voids the listed drops, allow keeps only them. The filter stays on the pot when it's broken.
 - Config `filterDefaults`: items new filter pots start with.

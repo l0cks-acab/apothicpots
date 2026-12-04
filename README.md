@@ -35,6 +35,15 @@ Example: a zombie pot set to deny rotten flesh keeps the iron, carrots and potat
 
 ![Filter tab on a zombie pot](docs/08-filter-pot.png)
 
+## Reaper Core (real deaths)
+Craft a **Reaper Core** (shapeless: nether star + wither skeleton skull) and right-click a spawner pot with it. The core is used up and the pot is upgraded for good. It stays on the pot when you break it.
+
+Kills in an upgraded pot count as real deaths: the mob drops event fires for each kill, so mods and enchants that add drops on death work. Examples: Mystical Agriculture's inferium essence and Mystical Enlightenment, Apothic Enchanting's Scavenger, capturing-style spawn egg enchants. Pair it with a filter pot to void extras you don't want.
+
+Upgraded pots show a Reaper Core badge in the pot screen, a line in Jade/WTHIT and on the pot item's tooltip. Items that work as a core: item tag `apothicpots:true_kill_items`.
+
+![Reaper Core badge in the pot screen](docs/10-reaper-core.png)
+
 ## Spawner stats
 | Stat | Effect in the pot |
 |---|---|
@@ -59,6 +68,7 @@ Rolls per cycle are capped by `maxRollsPerCycle`.
 - `redstonePauses` (true): a redstone signal pauses a pot
 - `dropMultiplier` (1.0): loot roll multiplier for every mob
 - `mobMultipliers` ([]): per-mob loot roll multipliers, e.g. `["minecraft:wither_skeleton=0.5"]`
+- `trueKillUpgrade` (true): Reaper Core upgrade on/off
 - `filterDefaults` ([]): items a newly crafted filter pot starts with (deny mode, up to 9), e.g. `["minecraft:rotten_flesh"]`
 
 ## Data

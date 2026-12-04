@@ -20,10 +20,16 @@ public final class FilterTooltip {
 
     @SubscribeEvent
     public static void tooltip(ItemTooltipEvent event) {
-        FilterData data = event.getItemStack().get(PotFilter.COMPONENT.get());
-        if (data == null) return;
         var lines = event.getToolTip();
         int at = Math.min(1, lines.size());
+        if (Boolean.TRUE.equals(event.getItemStack().get(com.lach.apothicpots.TrueKill.COMPONENT.get()))) {
+            lines.add(at++, Component.translatable("tooltip.apothicpots.true_kill").withStyle(ChatFormatting.DARK_PURPLE));
+        }
+        if (event.getItemStack().is(com.lach.apothicpots.ApothicPots.REAPER_CORE.get())) {
+            lines.add(at++, Component.translatable("tooltip.apothicpots.reaper_core").withStyle(ChatFormatting.GRAY));
+        }
+        FilterData data = event.getItemStack().get(PotFilter.COMPONENT.get());
+        if (data == null) return;
         lines.add(at++, Component.translatable("tooltip.apothicpots.filter_pot").withStyle(ChatFormatting.GOLD));
         if (data.count() == 0) {
             lines.add(at, Component.translatable("tooltip.apothicpots.filter_empty").withStyle(ChatFormatting.GRAY));

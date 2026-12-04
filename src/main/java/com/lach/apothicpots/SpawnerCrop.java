@@ -122,6 +122,9 @@ public class SpawnerCrop extends Crop implements CacheableRecipe {
             ItemStack weapon = context.getHarvestItem().copy();
             ItemStack heldBefore = killer != null ? killer.getMainHandItem() : ItemStack.EMPTY;
             if (killer != null) killer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, weapon);
+            // Reaper Core: the mob drops event runs per kill, so drop-adding mods and enchants work.
+            boolean trueKill = context instanceof BlockEntityContext tk && TrueKill.active(tk.pot());
+            if (trueKill && killer != null) living.setLastHurtByPlayer(killer);
             for (int i = 0; i < rolls; i++) {
                 LootParams.Builder params = new LootParams.Builder(server)
                         .withParameter(LootContextParams.THIS_ENTITY, living)
@@ -130,7 +133,13 @@ public class SpawnerCrop extends Crop implements CacheableRecipe {
                         .withOptionalParameter(LootContextParams.ATTACKING_ENTITY, killer)
                         .withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, killer);
                 if (killer != null) params.withParameter(LootContextParams.LAST_DAMAGE_PLAYER, killer).withLuck(killer.getLuck());
-                table.getRandomItems(params.create(LootContextParamSets.ENTITY), drops);
+                if (trueKill) {
+                    List<ItemStack> loot = new java.util.ArrayList<>();
+                    table.getRandomItems(params.create(LootContextParamSets.ENTITY), loot::add);
+                    TrueKill.fireDrops(server, living, source, loot, drops);
+                } else {
+                    table.getRandomItems(params.create(LootContextParamSets.ENTITY), drops);
+                }
                 if (Config.XP_OUTPUT.get() != Config.XpOutput.OFF && living instanceof Mob) xp += living.getExperienceReward(server, killer);
             }
             if (killer != null) killer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, heldBefore);

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:nether_star" },
+    { "item": "minecraft:wither_skeleton_skull" }
+  ],
+  "result": { "id": "apothicpots:reaper_core", "count": 1 }
+}

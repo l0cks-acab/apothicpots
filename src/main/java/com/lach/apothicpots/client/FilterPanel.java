@@ -199,4 +199,26 @@ public final class FilterPanel {
         double mx = event.getMouseX(), my = event.getMouseY();
         if (mx >= x && my >= y && mx < x + W && my < y + H) event.setCanceled(true);
     }
+
+    /** Reaper Core badge in the top-right corner of an upgraded pot's screen. */
+    @SubscribeEvent
+    public static void renderBadge(ScreenEvent.Render.Post event) {
+        if (!(event.getScreen() instanceof BotanyPotScreen screen)) return;
+        AbstractBotanyPotBlockEntity pot = pot(screen);
+        if (pot == null || !com.lach.apothicpots.TrueKill.has(pot)) return;
+        GuiGraphics g = event.getGuiGraphics();
+        int x = screen.getGuiLeft() + screen.getXSize() - 22, y = screen.getGuiTop() + 2;
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200);
+        g.renderItem(new ItemStack(ApothicPots.REAPER_CORE.get()), x, y);
+        g.pose().popPose();
+        int mx = event.getMouseX(), my = event.getMouseY();
+        if (mx >= x && my >= y && mx < x + 16 && my < y + 16 && screen.getMenu().getCarried().isEmpty()) {
+            Font font = Minecraft.getInstance().font;
+            List<net.minecraft.util.FormattedCharSequence> lines = new ArrayList<>();
+            lines.add(Component.translatable("item.apothicpots.reaper_core").withStyle(ChatFormatting.DARK_PURPLE).getVisualOrderText());
+            lines.addAll(font.split(Component.translatable("gui.apothicpots.true_kill_desc").withStyle(ChatFormatting.GRAY), 170));
+            g.renderTooltip(font, lines, mx, my);
+        }
+    }
 }
