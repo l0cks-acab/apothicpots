@@ -1,0 +1,24 @@
+{
+  "type": "apothicpots:filter_pot",
+  "category": "misc",
+  "pattern": [
+    "E",
+    "P",
+    "T"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "P": {
+      "tag": "apothicpots:hopper_pots"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    }
+  },
+  "result": {
+    "id": "botanypots:terracotta_hopper_botany_pot",
+    "count": 1
+  }
+}

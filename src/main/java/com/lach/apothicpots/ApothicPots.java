@@ -17,9 +17,12 @@ public class ApothicPots {
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, MODID);
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SpawnerCrop>> SPAWNER_CROP =
             SERIALIZERS.register("spawner_crop", () -> SpawnerCrop.SERIALIZER);
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<FilterPotRecipe>> FILTER_POT =
+            SERIALIZERS.register("filter_pot", () -> FilterPotRecipe.SERIALIZER);
 
     public ApothicPots(IEventBus modBus, ModContainer container) {
         SERIALIZERS.register(modBus);
+        PotFilter.init(modBus);
         PotXp.init(modBus);
         Net.init(modBus);
         container.registerConfig(ModConfig.Type.COMMON, Config.SPEC);

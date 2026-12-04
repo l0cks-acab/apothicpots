@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0
+- Filter pots. Craft a hopper pot with an eye of ender above and TNT below to get a filter pot of the same kind. Its screen has a Filter tab with 9 ghost slots and a Deny/Allow switch: deny voids the listed drops, allow keeps only them. The filter stays on the pot when it's broken.
+- Config `filterDefaults`: items new filter pots start with.
+- JEI: drag items into the filter slots; the tab no longer sits under JEI's item list.
+- Fixed: upgrade items and spawn eggs did nothing when you clicked the spawner cage in a pot (only the bottom half of the pot was clickable, so the click hit the block behind it; an egg spawned a mob there). The whole cage is clickable now.
+- Fixed: clicking the XP or lever tab while holding an item no longer throws the item.
+
 ## 0.6.1
 - Apothic Spawners upgrades work on spawners in pots. Right-click the pot with the upgrade item (sugar, fermented spider eye, echo shard, campfire, etc.) just like a placed spawner. Same limits, same items used up, and offhand recipes work too.
 

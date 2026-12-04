@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.lach.apothicpots.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["BotanyPotBlockMixin", "PotBlockEntityMixin", "HopperHarvestMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

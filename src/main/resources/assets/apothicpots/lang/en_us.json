@@ -20,5 +20,18 @@
   "gui.apothicpots.switch_on": "Redstone control: On",
   "gui.apothicpots.switch_off": "Redstone control: Off",
   "gui.apothicpots.switch_click": "Click to switch on or off",
-  "gui.apothicpots.switch_redstone": "A redstone signal switches it too"
+  "gui.apothicpots.switch_redstone": "A redstone signal switches it too",
+  "gui.apothicpots.filter": "Filter",
+  "gui.apothicpots.filter_deny": "Deny",
+  "gui.apothicpots.filter_allow": "Allow",
+  "gui.apothicpots.filter_deny_desc": "Listed items are voided. Everything else comes out.",
+  "gui.apothicpots.filter_allow_desc": "Only listed items come out. Everything else is voided.",
+  "gui.apothicpots.filter_toggle": "Click to switch",
+  "gui.apothicpots.filter_add": "Click with an item to add it",
+  "gui.apothicpots.filter_clear": "Click to remove",
+  "tooltip.apothicpots.filter_deny": "Voids:",
+  "tooltip.apothicpots.filter_allow": "Keeps only:",
+  "jei.apothicpots.filter_pot": "Filter pot: craft a hopper pot with an eye of ender above it and TNT below it. The pot screen gets a filter with 9 slots. Deny mode voids the listed drops; allow mode keeps only the listed drops. The filter stays on the pot when you break it.",
+  "tooltip.apothicpots.filter_pot": "Filter Pot",
+  "tooltip.apothicpots.filter_empty": "Empty filter"
 }

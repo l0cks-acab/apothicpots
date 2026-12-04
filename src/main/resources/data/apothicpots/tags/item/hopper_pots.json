@@ -1,0 +1,248 @@
+{
+  "values": [
+    {
+      "id": "botanypots:black_concrete_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:black_glazed_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:black_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:blue_concrete_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:blue_glazed_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:blue_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:bricks_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:brown_concrete_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:brown_glazed_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:brown_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:cyan_concrete_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:cyan_glazed_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:cyan_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:deepslate_bricks_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:end_stone_bricks_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:gray_concrete_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:gray_glazed_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:gray_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:green_concrete_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:green_glazed_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:green_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:light_blue_concrete_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:light_blue_glazed_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:light_blue_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:light_gray_concrete_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:light_gray_glazed_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:light_gray_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:lime_concrete_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:lime_glazed_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:lime_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:magenta_concrete_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:magenta_glazed_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:magenta_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:mossy_stone_bricks_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:mud_bricks_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:nether_bricks_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:orange_concrete_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:orange_glazed_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:orange_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:pink_concrete_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:pink_glazed_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:pink_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:polished_blackstone_bricks_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:prismarine_bricks_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:purple_concrete_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:purple_glazed_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:purple_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:quartz_bricks_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:red_concrete_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:red_glazed_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:red_nether_bricks_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:red_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:stone_bricks_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:tuff_bricks_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:white_concrete_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:white_glazed_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:white_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:yellow_concrete_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:yellow_glazed_terracotta_hopper_botany_pot",
+      "required": false
+    },
+    {
+      "id": "botanypots:yellow_terracotta_hopper_botany_pot",
+      "required": false
+    }
+  ]
+}

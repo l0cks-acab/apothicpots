@@ -23,6 +23,7 @@ public final class Config {
     public static final ModConfigSpec.BooleanValue REDSTONE_PAUSE;
     public static final ModConfigSpec.DoubleValue DROP_MULTIPLIER;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> MOB_MULTIPLIERS;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> FILTER_DEFAULTS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -48,6 +49,8 @@ public final class Config {
                 .defineInRange("dropMultiplier", 1.0, 0.0, 64.0);
         MOB_MULTIPLIERS = b.comment("Per-mob loot roll multipliers, as \"mod:mob=multiplier\", e.g. [\"minecraft:wither_skeleton=0.5\"].")
                 .defineListAllowEmpty("mobMultipliers", List.of(), () -> "minecraft:zombie=1.0", o -> o instanceof String s && s.contains("="));
+        FILTER_DEFAULTS = b.comment("Items a newly crafted filter pot starts with (deny mode, up to 9), e.g. [\"minecraft:rotten_flesh\"].")
+                .defineListAllowEmpty("filterDefaults", List.of(), () -> "minecraft:rotten_flesh", o -> o instanceof String);
         SPEC = b.build();
     }
 

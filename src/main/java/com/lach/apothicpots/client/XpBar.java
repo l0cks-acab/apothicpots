@@ -185,4 +185,14 @@ public final class XpBar {
         PacketDistributor.sendToServer(new Net.CollectXp(pot.getBlockPos()));
         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1f));
     }
+
+    /** A release outside the screen window would throw the carried item; not over the tabs. */
+    @SubscribeEvent
+    public static void release(ScreenEvent.MouseButtonReleased.Pre event) {
+        if (!(event.getScreen() instanceof BotanyPotScreen screen)) return;
+        AbstractBotanyPotBlockEntity pot = pot(screen);
+        if (pot == null) return;
+        double mx = event.getMouseX(), my = event.getMouseY();
+        if ((hasLever(pot) && insideLever(screen, mx, my)) || (visible(screen, pot) && inside(screen, mx, my))) event.setCanceled(true);
+    }
 }

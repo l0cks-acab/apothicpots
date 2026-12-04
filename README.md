@@ -7,7 +7,7 @@ NeoForge 1.21.1 addon for Botany Pots and Apothic Spawners. Put a spawner in a B
 ## How it works
 - Silk touch a spawner (Apothic Spawners keeps its mob and stats on the item) and put it in a pot's crop slot.
 - Mekanism cardboard box works too: right-click a pot with a boxed spawner, or put it in the pot's crop slot, and the spawner comes out of the box into the pot. You get the empty box back. A boxed spawner fed in by a hopper stays boxed and still grows.
-- Right-click a spawner pot with an Apothic Spawners upgrade item (sugar, echo shard, campfire, etc.) to upgrade the spawner in it, same as a placed spawner.
+- Right-click a spawner pot with an Apothic Spawners upgrade item (sugar, echo shard, campfire, etc.) to upgrade the spawner in it, same as a placed spawner. Clicking the cage works as well as clicking the pot.
 - Right-click a spawner pot with a spawn egg to change the mob, like a placed spawner. The spawner keeps its stats and the egg is used up.
 - Soil: soul sand or soul soil (item tag `apothicpots:spawner_soils`).
 - Each grow cycle is one "spawn": the mob's loot table is rolled as if a player killed it. No looting.
@@ -19,6 +19,21 @@ NeoForge 1.21.1 addon for Botany Pots and Apothic Spawners. Put a spawner in a B
 - A mini spawner cage sits in the pot with the mob spinning inside (custom Botany Pots display `apothicpots:spawner`).
 
 ![A spawner in a pot](docs/02-spawner-in-a-pot.png)
+
+## Filter pots
+Craft any hopper pot with an eye of ender above it and TNT below it (one column in a crafting table). You get the same pot back as a filter pot.
+
+![Filter pot recipe](docs/09-filter-recipe.png)
+
+- The pot screen gets a Filter tab on the right with 9 ghost slots. Click a slot with an item to add it, click it again to clear it. JEI items can be dragged in.
+- **Deny** (default): listed drops are voided, everything else comes out. **Allow**: only listed drops come out. Click the button to switch.
+- Matching is by item, so one rotten flesh entry catches all rotten flesh.
+- The filter stays on the pot when you break it and comes back when you place it.
+- Works on any crop in the pot, not just spawners. Only harvest drops are filtered; XP isn't touched.
+
+Example: a zombie pot set to deny rotten flesh keeps the iron, carrots and potatoes and voids the flesh.
+
+![Filter tab on a zombie pot](docs/08-filter-pot.png)
 
 ## Spawner stats
 | Stat | Effect in the pot |
@@ -44,10 +59,12 @@ Rolls per cycle are capped by `maxRollsPerCycle`.
 - `redstonePauses` (true): a redstone signal pauses a pot
 - `dropMultiplier` (1.0): loot roll multiplier for every mob
 - `mobMultipliers` ([]): per-mob loot roll multipliers, e.g. `["minecraft:wither_skeleton=0.5"]`
+- `filterDefaults` ([]): items a newly crafted filter pot starts with (deny mode, up to 9), e.g. `["minecraft:rotten_flesh"]`
 
 ## Data
 - Blacklist: entity tag `apothicpots:blacklist` (wither, ender dragon, warden, elder guardian by default). Apothic's `apothic_spawners:blacklisted_from_spawners` is also respected.
 - The crop is the recipe `apothicpots:spawner` (`{"type":"apothicpots:spawner_crop"}`). Remove it with a datapack to turn the feature off.
+- Filter pot recipe: `apothicpots:filter_pot` (type `apothicpots:filter_pot`, a shaped recipe that keeps the pot's colour/material). Pots it accepts: item tag `apothicpots:hopper_pots` (all Botany Pots hopper pots). The filter is item component / block entity attachment `apothicpots:filter`.
 
 ## Requires
 Botany Pots 21.1.41+ (with Bookshelf, Prickle) and Apothic Spawners 1.3+ (with Placebo). Mekanism is optional (cardboard box support).
@@ -56,6 +73,3 @@ Botany Pots 21.1.41+ (with Bookshelf, Prickle) and Apothic Spawners 1.3+ (with P
 Mean server tick time with zombie spawners on stock stats (dedicated server, chunks force-loaded). Benchmark script: `tools/bench.py`, raw numbers: `docs/performance-results.json`.
 
 ![Performance](docs/performance.png)
-
-## Listing art
-`python3 tools/listing.py <shots> <out> <ascii.png> docs/performance-results.json <block textures>` (font and textures from the vanilla client jar).

@@ -5,6 +5,19 @@ import com.lach.apothicpots.DropTable;
 import com.lach.apothicpots.DropTable.MobDrops;
 import java.util.ArrayList;
 import java.util.List;
+import com.lach.apothicpots.FilterData;
+import com.lach.apothicpots.PotFilter;
+import com.lach.apothicpots.client.FilterPanel;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.gui.handlers.IGhostIngredientHandler;
+import mezz.jei.api.gui.handlers.IGuiContainerHandler;
+import mezz.jei.api.ingredients.ITypedIngredient;
+import mezz.jei.api.registration.IGuiHandlerRegistration;
+import mezz.jei.api.registration.IRecipeRegistration;
+import net.darkhax.botanypots.common.impl.block.menu.BotanyPotScreen;
+import net.minecraft.client.renderer.Rect2i;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.recipe.RecipeType;
@@ -40,6 +53,44 @@ public class ApothicJeiPlugin implements IModPlugin {
             Item item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("botanypots", pot));
             if (item != Items.AIR) registration.addRecipeCatalyst(item, TYPE);
         }
+    }
+
+    @Override
+    public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addGuiContainerHandler(BotanyPotScreen.class, new IGuiContainerHandler<>() {
+            @Override
+            public List<Rect2i> getGuiExtraAreas(BotanyPotScreen screen) {
+                return FilterPanel.areas(screen);
+            }
+        });
+        registration.addGhostIngredientHandler(BotanyPotScreen.class, new IGhostIngredientHandler<>() {
+            @Override
+            public <I> List<Target<I>> getTargetsTyped(BotanyPotScreen screen, ITypedIngredient<I> ingredient, boolean doStart) {
+                if (FilterPanel.filter(screen) == null) return List.of();
+                var stack = ingredient.getItemStack().orElse(ItemStack.EMPTY);
+                if (stack.isEmpty()) return List.of();
+                List<Target<I>> targets = new ArrayList<>();
+                for (int s = 0; s < FilterData.SIZE; s++) {
+                    int slot = s;
+                    Rect2i area = FilterPanel.slotRect(screen, slot);
+                    targets.add(new Target<>() {
+                        @Override public Rect2i getArea() { return area; }
+                        @Override public void accept(I ignored) { FilterPanel.setSlot(screen, slot, stack.getItem()); }
+                    });
+                }
+                return targets;
+            }
+
+            @Override
+            public void onComplete() {}
+        });
+    }
+
+    @Override
+    public void registerRecipes(IRecipeRegistration registration) {
+        List<ItemStack> pots = new ArrayList<>();
+        for (var holder : BuiltInRegistries.ITEM.getTagOrEmpty(PotFilter.HOPPER_POTS)) pots.add(new ItemStack(holder));
+        if (!pots.isEmpty()) registration.addIngredientInfo(pots, VanillaTypes.ITEM_STACK, Component.translatable("jei.apothicpots.filter_pot"));
     }
 
     @Override

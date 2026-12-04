@@ -43,6 +43,20 @@ public final class Net {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    public record SetFilterSlot(BlockPos pos, int slot, net.minecraft.world.item.Item item) implements CustomPacketPayload {
+        public static final Type<SetFilterSlot> TYPE = new Type<>(ApothicPots.id("set_filter_slot"));
+        public static final StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, SetFilterSlot> CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, SetFilterSlot::pos, ByteBufCodecs.VAR_INT, SetFilterSlot::slot,
+                ByteBufCodecs.registry(net.minecraft.core.registries.Registries.ITEM), SetFilterSlot::item, SetFilterSlot::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public record ToggleFilter(BlockPos pos) implements CustomPacketPayload {
+        public static final Type<ToggleFilter> TYPE = new Type<>(ApothicPots.id("toggle_filter"));
+        public static final StreamCodec<ByteBuf, ToggleFilter> CODEC = BlockPos.STREAM_CODEC.map(ToggleFilter::new, ToggleFilter::pos);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     /** Client copy of the open pot's XP. */
     public static volatile XpSync clientXp = new XpSync(BlockPos.ZERO, 0, 1, false);
 
@@ -60,6 +74,8 @@ public final class Net {
         reg.playToClient(XpSync.TYPE, XpSync.CODEC, (msg, ctx) -> clientXp = msg);
         reg.playToServer(CollectXp.TYPE, CollectXp.CODEC, Net::collect);
         reg.playToServer(ToggleSwitch.TYPE, ToggleSwitch.CODEC, Net::toggle);
+        reg.playToServer(SetFilterSlot.TYPE, SetFilterSlot.CODEC, Net::setFilterSlot);
+        reg.playToServer(ToggleFilter.TYPE, ToggleFilter.CODEC, Net::toggleFilter);
         DropTable.register(reg);
     }
 
@@ -96,6 +112,24 @@ public final class Net {
         boolean on = !PotXp.switchOn(pot);
         PotXp.setSwitch(pot, on);
         player.level().playSound(null, pot.getBlockPos(), SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.3f, on ? 0.6f : 0.5f);
+    }
+
+    private static void setFilterSlot(SetFilterSlot msg, IPayloadContext ctx) {
+        if (!(ctx.player() instanceof ServerPlayer player)) return;
+        AbstractBotanyPotBlockEntity pot = openPot(player);
+        if (pot == null || !pot.getBlockPos().equals(msg.pos())) return;
+        FilterData filter = PotFilter.get(pot);
+        if (filter == null || msg.slot() < 0 || msg.slot() >= FilterData.SIZE) return;
+        PotFilter.set(pot, filter.with(msg.slot(), msg.item()));
+    }
+
+    private static void toggleFilter(ToggleFilter msg, IPayloadContext ctx) {
+        if (!(ctx.player() instanceof ServerPlayer player)) return;
+        AbstractBotanyPotBlockEntity pot = openPot(player);
+        if (pot == null || !pot.getBlockPos().equals(msg.pos())) return;
+        FilterData filter = PotFilter.get(pot);
+        if (filter == null) return;
+        PotFilter.set(pot, filter.toggled());
     }
 
     private static void collect(CollectXp msg, IPayloadContext ctx) {
