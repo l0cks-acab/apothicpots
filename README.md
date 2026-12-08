@@ -12,6 +12,7 @@ NeoForge 1.21.1 addon for Botany Pots and Apothic Spawners. Put a spawner in a B
 - Soil: soul sand or soul soil (item tag `apothicpots:spawner_soils`).
 - Each grow cycle is one "spawn": the mob's loot table is rolled as if a player killed it. No looting.
 - Hopper pots auto-collect. Botany Pots growth/yield modifiers, pot types and harvest tools apply as normal.
+- Pots kill as their owner (the player who placed the pot, or the first to use a pot from before 0.8.1). Drops that depend on the killer use the owner, so Apotheosis gems and gear roll at the owner's world tier, also while they're offline.
 - Put a sword in the pot's tool slot: looting and other kill enchants apply, and the sword wears down like a hoe does.
 - XP from each kill is stored in the pot. Open the pot and click the XP bar on the left to take it all at once, or pipe it out as XP fluid (any fluid in `c:experience`, e.g. Mob Grinding Utils, Ender IO, Sophisticated Core).
 - A redstone signal pauses a pot. Pots with an Apothic redstone-control spawner get an on/off lever in the pot screen instead; an outside redstone signal flips that lever too (signal on = on, signal off = off).
