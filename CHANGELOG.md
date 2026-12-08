@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.1
+- Fixed: Apotheosis gems and gear from pots always rolled at Haven. Pots now kill as their owner (whoever placed the pot, or first uses an older pot), so drops use the owner's world tier, also while they're offline.
+
 ## 0.8.0
 - Reaper Core: craft a nether star and a wither skeleton skull together, then right-click a spawner pot with it. Kills in that pot count as real deaths, so mods and enchants that add drops on death work (Mystical Agriculture essence and Mystical Enlightenment, Apothic Scavenger, capturing-style eggs). The upgrade stays on the pot when it's broken.
 - Upgraded pots show a badge in the pot screen, a Jade/WTHIT line and a tooltip line on the pot item.

@@ -39,6 +39,7 @@ public class ApothicPots {
         TrueKill.init(modBus);
         PotFilter.init(modBus);
         PotXp.init(modBus);
+        PotOwner.init(modBus);
         Net.init(modBus);
         container.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }

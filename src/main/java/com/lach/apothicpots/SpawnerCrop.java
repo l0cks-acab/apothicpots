@@ -36,7 +36,6 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import org.jetbrains.annotations.NotNull;
 
 /** One dynamic Botany Pots crop that accepts any spawner item carrying a mob. */
@@ -113,7 +112,7 @@ public class SpawnerCrop extends Crop implements CacheableRecipe {
         try {
             living.setPos(origin);
             if (info.burning() && !living.fireImmune()) living.setRemainingFireTicks(200);
-            FakePlayer killer = Config.PLAYER_KILL.get() ? FakePlayerFactory.getMinecraft(server) : null;
+            FakePlayer killer = Config.PLAYER_KILL.get() ? PotOwner.killer(server, context instanceof BlockEntityContext o ? o.pot() : null) : null;
             DamageSource source = killer != null ? server.damageSources().playerAttack(killer) : server.damageSources().generic();
             LootTable table = server.getServer().reloadableRegistries().getLootTable(living.getLootTable());
             int rolls = info.rollsPerCycle(server.random);
