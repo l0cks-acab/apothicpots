@@ -95,11 +95,29 @@ public final class PotXp {
         return null;
     }
 
+    /**
+     * Every block entity type that serves a Botany Pots pot block, so addons with their own
+     * pot BE types (e.g. Botany Pots Tiers) get the XP tank too.
+     */
     private static void registerCaps(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BotanyPotBlockEntity.TYPE.get(), (be, side) -> {
-            Fluid fluid = fluid();
-            return fluid == null ? null : new Handler(be, fluid);
-        });
+        java.util.List<net.minecraft.world.level.block.state.BlockState> pots = new java.util.ArrayList<>();
+        for (var block : BuiltInRegistries.BLOCK) {
+            if (block instanceof net.darkhax.botanypots.common.impl.block.BotanyPotBlock) pots.add(block.defaultBlockState());
+        }
+        java.util.Set<net.minecraft.world.level.block.entity.BlockEntityType<?>> types = new java.util.LinkedHashSet<>();
+        types.add(BotanyPotBlockEntity.TYPE.get());
+        for (var type : BuiltInRegistries.BLOCK_ENTITY_TYPE) {
+            for (var state : pots) {
+                if (type.isValid(state)) { types.add(type); break; }
+            }
+        }
+        for (var type : types) {
+            event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, (be, side) -> {
+                if (!(be instanceof BotanyPotBlockEntity)) return null;
+                Fluid fluid = fluid();
+                return fluid == null ? null : new Handler(be, fluid);
+            });
+        }
     }
 
     /** Drain-only tank view over the stored XP. */

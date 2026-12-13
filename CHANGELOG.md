@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.2
+- Fixed: pipes couldn't pull XP out of pots from addons with their own pot block entities, such as Botany Pots Tiers. Every Botany Pots pot block now gets the XP tank.
+
 ## 0.8.1
 - Fixed: Apotheosis gems and gear from pots always rolled at Haven. Pots now kill as their owner (whoever placed the pot, or first uses an older pot), so drops use the owner's world tier, also while they're offline.
 
