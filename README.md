@@ -45,6 +45,10 @@ Upgraded pots show a Reaper Core badge in the pot screen, a line in Jade/WTHIT a
 
 ![Reaper Core badge in the pot screen](docs/10-reaper-core.png)
 
+## Recolouring
+
+Right-click a terracotta, concrete or glazed terracotta pot with a dye to turn it that colour. Everything in the pot stays. Works on Botany Pots Tiers pots too.
+
 ## Spawner stats
 | Stat | Effect in the pot |
 |---|---|
@@ -70,6 +74,7 @@ Rolls per cycle are capped by `maxRollsPerCycle`.
 - `dropMultiplier` (1.0): loot roll multiplier for every mob
 - `mobMultipliers` ([]): per-mob loot roll multipliers, e.g. `["minecraft:wither_skeleton=0.5"]`
 - `trueKillUpgrade` (true): Reaper Core upgrade on/off
+- `potDyeing` (true): recolour pots with a dye
 - `filterDefaults` ([]): items a newly crafted filter pot starts with (deny mode, up to 9), e.g. `["minecraft:rotten_flesh"]`
 
 ## Data

@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.8.3
+- Recolour any terracotta, concrete or glazed terracotta pot by right-clicking it with a dye. It keeps its soil, spawner, upgrades, filter and XP. Works on Botany Pots Tiers pots. Config `potDyeing`.
 - JEI drop pages now roll at your own Apotheosis world tier, so gem quality matches what your pots drop. A tier change shows after a rejoin or `/reload`.
 - Fixed: a pot's sword could stay in the killer's hand if a kill threw an error.
 
