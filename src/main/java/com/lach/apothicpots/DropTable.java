@@ -65,7 +65,8 @@ public final class DropTable {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    private static List<MobDrops> server;
+    /** Sampled tables by Apotheosis world tier name ("" = no Apotheosis or no tier). */
+    private static final Map<String, List<MobDrops>> server = new java.util.HashMap<>();
     /** Latest table received from the server (client side). */
     public static volatile List<MobDrops> client = List.of();
     /** Called on the client when a new table arrives (JEI hooks in here). */
@@ -79,20 +80,32 @@ public final class DropTable {
             onClientUpdate.run();
         });
         NeoForge.EVENT_BUS.addListener(DropTable::onSync);
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStartedEvent e) -> server = build(e.getServer()));
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> server = null);
+        // Sample the default tier up front so the first join doesn't stall.
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStartedEvent e) -> {
+            String tier = java.util.Objects.requireNonNullElse(PotOwner.tierName(FakePlayerFactory.getMinecraft(e.getServer().overworld())), "");
+            server.put(tier, build(e.getServer(), tier));
+        });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> server.clear());
     }
 
     private static void onSync(OnDatapackSyncEvent event) {
-        if (event.getPlayer() == null || server == null) server = build(event.getPlayerList().getServer());
-        Sync msg = new Sync(server);
-        event.getRelevantPlayers().forEach(p -> PacketDistributor.sendToPlayer(p, msg));
+        // Datapack reload: loot tables may have changed, resample.
+        if (event.getPlayer() == null) server.clear();
+        MinecraftServer mc = event.getPlayerList().getServer();
+        // Each player sees drops at their own world tier, as their pots roll them.
+        event.getRelevantPlayers().forEach(p -> {
+            String tier = java.util.Objects.requireNonNullElse(PotOwner.tierName(p), "");
+            List<MobDrops> table = server.computeIfAbsent(tier, t -> build(mc, t));
+            PacketDistributor.sendToPlayer(p, new Sync(table));
+        });
     }
 
-    private static List<MobDrops> build(MinecraftServer mc) {
+    private static List<MobDrops> build(MinecraftServer mc, String tier) {
         long start = System.nanoTime();
         ServerLevel level = mc.overworld();
-        FakePlayer killer = FakePlayerFactory.getMinecraft(level);
+        FakePlayer killer = tier.isEmpty() ? FakePlayerFactory.getMinecraft(level)
+                : FakePlayerFactory.get(level, new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes(("apothicpots:jei/" + tier).getBytes()), "[ApothicPots]"));
+        PotOwner.applyTier(killer, tier);
         List<MobDrops> out = new ArrayList<>();
         int cycle = SpawnerInfo.stockCycleTicks();
         for (SpawnEggItem egg : SpawnEggItem.eggs()) {
@@ -146,7 +159,7 @@ public final class DropTable {
             }
         }
         out.sort(Comparator.comparing(m -> m.mob().toString()));
-        LOG.info("Sampled pot drops for {} mobs in {} ms", out.size(), (System.nanoTime() - start) / 1_000_000);
+        LOG.info("Sampled pot drops for {} mobs{} in {} ms", out.size(), tier.isEmpty() ? "" : " at tier " + tier, (System.nanoTime() - start) / 1_000_000);
         return out;
     }
 }

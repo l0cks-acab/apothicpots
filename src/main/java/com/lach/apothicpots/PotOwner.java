@@ -93,7 +93,7 @@ public final class PotOwner {
         return (AttachmentType<Object>) NeoForgeRegistries.ATTACHMENT_TYPES.get(APOTH_TIER);
     }
 
-    private static @Nullable String tierName(ServerPlayer sp) {
+    static @Nullable String tierName(ServerPlayer sp) {
         AttachmentType<Object> type = tierType();
         return type != null && sp.getData(type) instanceof Enum<?> e ? e.name() : null;
     }
@@ -104,7 +104,7 @@ public final class PotOwner {
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private static void applyTier(FakePlayer fake, String name) {
+    static void applyTier(FakePlayer fake, String name) {
         AttachmentType<Object> type = tierType();
         if (type == null || name.isEmpty() || !(fake.getData(type) instanceof Enum<?> current)) return;
         try {

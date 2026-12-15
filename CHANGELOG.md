@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.3
+- JEI drop pages now roll at your own Apotheosis world tier, so gem quality matches what your pots drop. A tier change shows after a rejoin or `/reload`.
+- Fixed: a pot's sword could stay in the killer's hand if a kill threw an error.
+
 ## 0.8.2
 - Fixed: pipes couldn't pull XP out of pots from addons with their own pot block entities, such as Botany Pots Tiers. Every Botany Pots pot block now gets the XP tank.
 
