@@ -43,11 +43,15 @@ Kills in an upgraded pot count as real deaths: the mob drops event fires for eac
 
 Upgraded pots show a Reaper Core badge in the pot screen, a line in Jade/WTHIT and on the pot item's tooltip. Items that work as a core: item tag `apothicpots:true_kill_items`.
 
-![Reaper Core badge in the pot screen](docs/10-reaper-core.png)
+![Reaper Core recipe](docs/10-reaper-core.png)
+
+![Reaper Core badge in the pot screen](docs/11-reaper-badge.png)
 
 ## Recolouring
 
 Right-click a terracotta, concrete or glazed terracotta pot with a dye to turn it that colour. Everything in the pot stays. Works on Botany Pots Tiers pots too.
+
+![Recoloured pots](docs/13-recolour.png)
 
 ## Spawner stats
 | Stat | Effect in the pot |
